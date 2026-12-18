@@ -45,7 +45,24 @@ VISE is for offline single-player only, and so is this mod.
 3. If you used `vise-classic-combat.asi`, delete it. Ouroboros is the same mod renamed, and stays off while the old file is there. Your old settings are copied over.
 4. Start the game and open **VISE menu > Extensions & Custom Menus > Ouroboros**. The **Status** line should say `running`.
 
-To uninstall, delete `vise-ouroboros.asi` and `vise-ouroboros.ini` from `plugins`.
+To uninstall, delete `vise-ouroboros.asi`, `vise-ouroboros.ini` and `ouroboros-death-trace.log` from `plugins`.
+
+## Antivirus warning
+
+One scanner out of 67 flags this file: Symantec, with the label `ML.Attribute.HighConfidence`. That label is a machine-learning guess, not a match to a known virus. Microsoft, BitDefender, Kaspersky, ESET, Avast, AVG and the rest found nothing when it was scanned on 18 December 2026. [See the VirusTotal report](https://www.virustotal.com/gui/file/5154263f913de0b97f57d124c69fbb94f5598345d012059967a2bc975f85ac24).
+
+**The likely cause** is how the mod works. It rewrites parts of the game's code in memory while the game runs, briefly pauses the game's threads to do that safely, and is built without debug names. Malware can do the same things.
+
+**What the mod does on your PC:**
+
+- It only works inside the game.
+- It has no network code.
+- It writes two files, both in VISE's `plugins` folder: its settings (`vise-ouroboros.ini`) and the death trace log (`ouroboros-death-trace.log`). On first run it also reads your old `vise-classic-combat.ini`, if you have one. Its messages go to VISE's own `vise.log`.
+- The full source is [in this repository](source), so you can check it or build it yourself.
+
+The detection is being looked into, and a rebuild is planned.
+
+**If your antivirus blocks it** and you are happy to trust it, add an exclusion for `vise-ouroboros.asi`, or for the `plugins` folder if your antivirus keeps removing it. A folder exclusion also covers every other plugin in there. Please report the false positive too: Symantec users at [symsubmit.symantec.com](https://symsubmit.symantec.com), Norton users at [submit.norton.com](https://submit.norton.com).
 
 ## Settings
 
@@ -78,6 +95,7 @@ Changes apply within a second. They are saved in `plugins\vise-ouroboros.ini`, w
 | --- | --- |
 | Status says `off: delete the old vise-classic-combat.asi` | Delete that file from `plugins` and restart the game. |
 | Status says `off: needs VISE 0.6.0 or newer` | Update VISE. |
+| Your antivirus removes or blocks the file | See [Antivirus warning](#antivirus-warning). |
 | There is no Ouroboros menu | Check that `vise-menu.asi` is installed. You can still use the ini file. |
 | Some features don't work | Look in `vise.log` for the lines below. Lower numbers mean some hooks were skipped, usually because of a different game build or a conflicting mod. |
 
