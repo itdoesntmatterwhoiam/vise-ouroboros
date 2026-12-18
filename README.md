@@ -6,7 +6,7 @@
 
 A [VISE](https://github.com/letilav0/VISE) plugin for GTA VI story mode. When one lead dies, you carry on as the other instead of getting the Wasted screen. It also lets you use weapons everywhere, missions included.
 
-**[Download Alpha build 1](../../releases)** · [Report a problem](../../issues)
+**[Download Alpha build 1](../../raw/main/download/vise-ouroboros.asi)** · [Report a problem](../../issues)
 
 > [!WARNING]
 > This is **Alpha build 1**. It has been tested against a simulated game, not in GTA VI itself. Back up your saves first, and expect some missions to fail or break if you kill characters they depend on.
@@ -38,7 +38,7 @@ VISE is for offline single-player only, and so is this mod.
 
 ## Install
 
-1. Download `vise-ouroboros.asi` from the [releases page](../../releases).
+1. Download [`vise-ouroboros.asi`](../../raw/main/download/vise-ouroboros.asi).
 2. Put it in VISE's `plugins` folder.
 3. If you used `vise-classic-combat.asi`, delete it. Ouroboros is the same mod renamed, and stays off while the old file is there. Your old settings are copied over.
 4. Start the game and open **VISE menu > Extensions & Custom Menus > Ouroboros**. The **Status** line should say `running`.
@@ -114,6 +114,7 @@ x86_64-w64-mingw32-g++ -std=c++20 -Isource/vise-sdk tests/test_death.cpp source/
 
 | Path | Contents |
 | --- | --- |
+| `download/` | The ready-to-install plugin |
 | `source/vise-ouroboros.c` | Combat hooks, settings, menu and the script answers that hold off Wasted |
 | `source/death.cpp` | Partner switch, death camera and free camera |
 | `source/gen_tables.py` | Generates the hook tables from the Classic Mode source |
