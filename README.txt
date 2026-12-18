@@ -1,6 +1,10 @@
 vise-ouroboros.asi Alpha build 1 (was vise-classic-combat)  -  weapons & combat everywhere, with switches in the VISE menu
 ==========================================================================================
-Combat only. No moral / karma system (that stays in vise-classic-mode).
+KILL ANYONE. EVERYONE DIES AT THE END.
+Removes the gun restrictions from story mode. Alpha: not complete yet.
+The death / partner switching part is optional, a work-in-progress proof of concept, and open to improvements.
+It is on by default; turn off "Disable Wasted screen / respawn" to play without it.
+No moral / karma system (that stays in vise-classic-mode).
 
 INSTALL  delete vise-classic-combat.asi from VISE's plugins folder and put vise-ouroboros.asi there.
          Your settings carry over from vise-classic-combat.ini. If the old file is still there, Ouroboros

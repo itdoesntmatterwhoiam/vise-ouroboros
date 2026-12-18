@@ -4,30 +4,32 @@
 
 # Ouroboros
 
-A [VISE](https://github.com/letilav0/VISE) plugin for GTA VI story mode. When one lead dies, you carry on as the other instead of getting the Wasted screen. It also lets you use weapons everywhere, missions included.
+**Kill anyone. Everyone dies at the end.**
+
+Ouroboros removes the gun restrictions from GTA VI story mode. Draw, aim and fire anywhere, at anyone, missions included. It is a plugin for [VISE](https://github.com/letilav0/VISE).
 
 **[Download Alpha build 1](../../raw/main/download/vise-ouroboros.asi)** · [Report a problem](../../issues)
 
 > [!WARNING]
-> This is **Alpha build 1**. It has been tested against a simulated game, not in GTA VI itself. Back up your saves first, and expect some missions to fail or break if you kill characters they depend on.
+> This is **Alpha build 1**, and it is not complete. Some restrictions may still get in your way. It has been tested against a simulated game, not in GTA VI itself. Back up your saves first, and expect some missions to fail or break if you kill characters they depend on.
 
 ## What it does
 
-### Death
+- **Shoot anywhere.** No-weapon areas, calm zones and mission firing blocks are lifted.
+- **Kill anyone.** Story characters, companions, mission allies and the other lead can all be hurt and killed.
+- **Keep your weapons.** The weapon wheel and firing stay available in missions and scripted scenes.
 
-| What happens | With Ouroboros |
+Each of these has its own switch. They never apply to the character you are playing, and there is no karma or morality system.
+
+### Optional: death and partner switching (work in progress)
+
+This part is a proof of concept. It replaces the Wasted screen with a switch to your partner, and it is open to improvements. It is on by default in this build. To play without it, turn off **Disable Wasted screen / respawn** in the menu.
+
+| What happens | What it tries to do |
 | --- | --- |
 | You are killed and your partner is alive | You become your partner straight away. The lead you were playing dies where they fell, with a short slow-motion camera. |
 | Your partner is killed | They go down, bleed out and leave a body you can pick up. You keep playing, and can't switch to them. |
 | Both leads are down | You get a free camera. Press A / X (Jump) or Space for the game's normal Wasted screen and respawn. |
-
-### Combat
-
-- Draw, aim and fire anywhere, including no-weapon areas, calm zones and missions.
-- Hurt and kill story characters, mission allies and the other lead.
-- These switches never apply to the character you are playing.
-
-Every feature has its own switch. There is no karma or morality system.
 
 ## Requirements
 
@@ -49,16 +51,6 @@ To uninstall, delete `vise-ouroboros.asi` and `vise-ouroboros.ini` from `plugins
 
 Changes apply within a second. They are saved in `plugins\vise-ouroboros.ini`, which you can also edit by hand (`1` = on, `0` = off).
 
-### Death / Wasted screen
-
-| Switch | Default | ini key | What it does |
-| --- | :---: | --- | --- |
-| Disable Wasted screen / respawn | On | `no_wasted` | Main switch for this section. Off restores the game's normal death. |
-| When you die: switch to partner | On | `death_switch` | Makes you your partner when you are killed and they are alive. |
-| Slow-motion death camera | On | `death_slowmo` | Shows the lead who was killed, then returns to you. |
-| Both down: free camera, A / X for Wasted | On | `death_freecam` | Free camera when there is nobody to switch to. Sprint flies faster. |
-| Record a death trace (for fixing) | On | `death_trace` | Logs 12 seconds of game-script calls when a lead dies, for bug reports. |
-
 ### Combat
 
 | Switch | Default | ini key | What it does |
@@ -69,6 +61,16 @@ Changes apply within a second. They are saved in `plugins\vise-ouroboros.ini`, w
 | Kill important / story NPCs | On | `kill_story` | Includes companions and characters made invincible for a mission. |
 | Partner friendly fire | On | `kill_partner` | Jason when you play Lucia, and the reverse. |
 | Kill mission allies | On | `kill_allies` | Allies fighting on your side in a mission. |
+
+### Death / Wasted screen (optional, work in progress)
+
+| Switch | Default | ini key | What it does |
+| --- | :---: | --- | --- |
+| Disable Wasted screen / respawn | On | `no_wasted` | Main switch for this section. Off restores the game's normal death. |
+| When you die: switch to partner | On | `death_switch` | Makes you your partner when you are killed and they are alive. |
+| Slow-motion death camera | On | `death_slowmo` | Shows the lead who was killed, then returns to you. |
+| Both down: free camera, A / X for Wasted | On | `death_freecam` | Free camera when there is nobody to switch to. Sprint flies faster. |
+| Record a death trace (for fixing) | On | `death_trace` | Logs 12 seconds of game-script calls when a lead dies, for bug reports. |
 
 ## Troubleshooting
 
@@ -87,6 +89,15 @@ hooks placed: 52/52, call sites redirected: 11/11
 ```
 
 When you [report a problem](../../issues), include your game build, VISE version and `vise.log`. If it involves dying or the Wasted screen, add `plugins\ouroboros-death-trace.log` as well.
+
+## Help improve it
+
+Ideas, bug reports and pull requests are welcome, especially for:
+
+- places, missions or characters where you still can't draw, fire or kill
+- the death and partner switching
+
+Open an [issue](../../issues) or a [pull request](../../pulls).
 
 ## Build from source
 
