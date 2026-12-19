@@ -43,7 +43,16 @@ VISE is for offline single-player only, and so is this mod.
 1. Download [`vise-ouroboros.asi`](../../raw/main/download/vise-ouroboros.asi).
 2. Put it in VISE's `plugins` folder.
 3. If you used `vise-classic-combat.asi`, delete it. Ouroboros is the same mod renamed, and stays off while the old file is there. Your old settings are copied over.
-4. Start the game and open **VISE menu > Extensions & Custom Menus > Ouroboros**. The **Status** line should say `running`.
+4. Start the game.
+
+### Check that it works
+
+Save first, then try either of these with the default settings:
+
+- **Shoot your partner.** If you can kill them, the mod is working.
+- **Go to 919 (NINE1NINE), the club in Downtown Vice City, and pull out your gun.** If you can draw it inside, the mod is working.
+
+If neither works, see [Troubleshooting](#troubleshooting).
 
 To uninstall, delete `vise-ouroboros.asi`, `vise-ouroboros.ini` and `ouroboros-death-trace.log` from `plugins`.
 
@@ -93,6 +102,7 @@ Changes apply within a second. They are saved in `plugins\vise-ouroboros.ini`, w
 
 | Problem | What to do |
 | --- | --- |
+| You can't kill your partner or draw a gun in 919 | Open **VISE menu > Extensions & Custom Menus > Ouroboros** and read the **Status** line. If it says `running`, check that **Free combat** and **Partner friendly fire** are on and **Keep no-weapon zones** is off. |
 | Status says `off: delete the old vise-classic-combat.asi` | Delete that file from `plugins` and restart the game. |
 | Status says `off: needs VISE 0.6.0 or newer` | Update VISE. |
 | Your antivirus removes or blocks the file | See [Antivirus warning](#antivirus-warning). |

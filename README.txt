@@ -45,7 +45,9 @@ VISE menu > Extensions & Custom Menus > Ouroboros   (saved in plugins\vise-ourob
   Kill mission allies                ON   allies fighting on your side in a mission
   The kill switches need Free combat on. You are always protected. Changes apply within a second.
 
-CHECK  vise.log: "vise-ouroboros 2.4.0" (the internal number of Alpha build 1), "no-wasted script hooks placed: 12/12" and "ouroboros: hooks placed: 52/52, call sites redirected: 11/11, ..."
+CHECK  Save first, then shoot your partner: if you can kill them, the mod is working.
+       Or go to 919 (NINE1NINE, Downtown Vice City) and pull out your gun.
+       If neither works, look in vise.log for: "vise-ouroboros 2.4.0" (the internal number of Alpha build 1), "no-wasted script hooks placed: 12/12" and "ouroboros: hooks placed: 52/52, call sites redirected: 11/11, ..."
        Death lines start with "ouroboros: death:" - send them if something goes wrong.
 
 TESTED  stand-in VISE + game memory: 52/52 hooks, 12/12 script hooks, 11/11 call sites, 11 menu switches,
