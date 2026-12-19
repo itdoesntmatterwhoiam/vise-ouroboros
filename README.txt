@@ -54,7 +54,7 @@ TESTED  stand-in VISE + game memory: 52/52 hooks, 12/12 script hooks, 11/11 call
 the script answers (dead partner reported alive to game scripts only, state-dead refused while you live, no
 switch to a body, the truth again once you really die), and a simulated game for: shooting your partner dead
 (a body, no switch), you killed with the partner alive (switch at once, the old one dies, slow-mo camera), both
-dead (free cam, A / X, real Wasted, respawn), plugin reload. Not tested in the game.
+dead (free cam, A / X, real Wasted, respawn), plugin reload. Also tested in the real game with the latest VISE (18 December 2026).
 GPL-3.0-or-later, port of BBC Mods classic-mode (0.7.29) combat part. Source in source\.
 
 CREDITS  Special thanks to Hyphen for making BBC Mods (github.com/fxceless/bbc-mods);

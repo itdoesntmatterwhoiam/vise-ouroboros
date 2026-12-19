@@ -11,7 +11,7 @@ Ouroboros removes the gun restrictions from GTA VI story mode. Draw, aim and fir
 **[Download Alpha build 1](../../raw/main/download/vise-ouroboros.asi)** · [Report a problem](../../issues)
 
 > [!WARNING]
-> This is **Alpha build 1**, and it is not complete. Some restrictions may still get in your way. It has been tested against a simulated game, not in GTA VI itself. Back up your saves first, and expect some missions to fail or break if you kill characters they depend on.
+> This is **Alpha build 1**, and it is not complete. Some restrictions may still get in your way. It has been tested in the real game with the latest version of VISE (as of 18 December 2026). Back up your saves first, and expect some missions to fail or break if you kill characters they depend on.
 
 ## What it does
 
