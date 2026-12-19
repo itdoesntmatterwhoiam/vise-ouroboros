@@ -4,3 +4,4 @@
 *.ini
 *.log
 !download/vise-ouroboros.asi
+!download/vise-ouroboros.ini

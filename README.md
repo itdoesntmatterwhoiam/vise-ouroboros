@@ -4,7 +4,7 @@
 
 # Ouroboros
 
-**Kill anyone. Everyone dies at the end.**
+**Kill anyone. Don't go down without a fight.**
 
 Ouroboros removes the gun restrictions from GTA VI story mode. Draw, aim and fire anywhere, at anyone, missions included. It is a plugin for [VISE](https://github.com/letilav0/VISE).
 
@@ -23,7 +23,7 @@ Each of these has its own switch. They never apply to the character you are play
 
 ### Optional: death and partner switching (work in progress)
 
-This part is a proof of concept. It replaces the Wasted screen with a switch to your partner, and it is open to improvements. It is on by default in this build. To play without it, turn off **Disable Wasted screen / respawn** in the menu.
+This part is a proof of concept. It replaces the Wasted screen with a switch to your partner, and it is open to improvements. It is **off by default**. To try it, turn on **Disable Wasted screen / respawn** in the menu, then the switches under it that you want.
 
 | What happens | What it tries to do |
 | --- | --- |
@@ -41,8 +41,9 @@ VISE is for offline single-player only, and so is this mod.
 ## Install
 
 1. Download [`vise-ouroboros.asi`](../../raw/main/download/vise-ouroboros.asi).
-2. Put it in VISE's `plugins` folder.
-3. If you used `vise-classic-combat.asi`, delete it. Ouroboros is the same mod renamed, and stays off while the old file is there. Your old settings are copied over.
+2. Put it in VISE's `plugins` folder. You can add [`vise-ouroboros.ini`](../../raw/main/download/vise-ouroboros.ini) next to it (right-click the link and save it), or let the mod create its own with the same settings.
+3. If you used `vise-classic-combat.asi`, delete it. Ouroboros is the same mod renamed, and stays off while the old file is there. Your old settings are copied over, unless you add the new ini file.
+   If you already have a `vise-ouroboros.ini`, replace it to get the new defaults.
 4. Start the game.
 
 ### Check that it works
@@ -58,7 +59,9 @@ To uninstall, delete `vise-ouroboros.asi`, `vise-ouroboros.ini` and `ouroboros-d
 
 ## Antivirus warning
 
-One scanner out of 67 flags this file: Symantec, with the label `ML.Attribute.HighConfidence`. That label is a machine-learning guess, not a match to a known virus. Microsoft, BitDefender, Kaspersky, ESET, Avast, AVG and the rest found nothing when it was scanned on 18 December 2026. [See the VirusTotal report](https://www.virustotal.com/gui/file/5154263f913de0b97f57d124c69fbb94f5598345d012059967a2bc975f85ac24).
+The previous copy of Alpha build 1 was flagged by one scanner out of 67: Symantec, with the label `ML.Attribute.HighConfidence`. That label is a machine-learning guess, not a match to a known virus. Microsoft, BitDefender, Kaspersky, ESET, Avast, AVG and the rest found nothing when it was scanned on 18 December 2026. [See the VirusTotal report](https://www.virustotal.com/gui/file/5154263f913de0b97f57d124c69fbb94f5598345d012059967a2bc975f85ac24).
+
+The current file has the same code with different default settings. It has not been scanned yet, and may be flagged the same way.
 
 **The likely cause** is how the mod works. It rewrites parts of the game's code in memory while the game runs, briefly pauses the game's threads to do that safely, and is built without debug names. Malware can do the same things.
 
@@ -66,10 +69,10 @@ One scanner out of 67 flags this file: Symantec, with the label `ML.Attribute.Hi
 
 - It only works inside the game.
 - It has no network code.
-- It writes two files, both in VISE's `plugins` folder: its settings (`vise-ouroboros.ini`) and the death trace log (`ouroboros-death-trace.log`). On first run it also reads your old `vise-classic-combat.ini`, if you have one. Its messages go to VISE's own `vise.log`.
+- It writes two files, both in VISE's `plugins` folder: its settings (`vise-ouroboros.ini`) and, only if you turn it on, the death trace log (`ouroboros-death-trace.log`). On first run it also reads your old `vise-classic-combat.ini`, if you have one. Its messages go to VISE's own `vise.log`.
 - The full source is [in this repository](source), so you can check it or build it yourself.
 
-The detection is being looked into, and a rebuild is planned.
+The detection is being looked into, and a rebuild to fix it is planned.
 
 **If your antivirus blocks it** and you are happy to trust it, add an exclusion for `vise-ouroboros.asi`, or for the `plugins` folder if your antivirus keeps removing it. A folder exclusion also covers every other plugin in there. Please report the false positive too: Symantec users at [symsubmit.symantec.com](https://symsubmit.symantec.com), Norton users at [submit.norton.com](https://submit.norton.com).
 
@@ -92,11 +95,11 @@ Changes apply within a second. They are saved in `plugins\vise-ouroboros.ini`, w
 
 | Switch | Default | ini key | What it does |
 | --- | :---: | --- | --- |
-| Disable Wasted screen / respawn | On | `no_wasted` | Main switch for this section. Off restores the game's normal death. |
-| When you die: switch to partner | On | `death_switch` | Makes you your partner when you are killed and they are alive. |
-| Slow-motion death camera | On | `death_slowmo` | Shows the lead who was killed, then returns to you. |
-| Both down: free camera, A / X for Wasted | On | `death_freecam` | Free camera when there is nobody to switch to. Sprint flies faster. |
-| Record a death trace (for fixing) | On | `death_trace` | Logs 12 seconds of game-script calls when a lead dies, for bug reports. |
+| Disable Wasted screen / respawn | Off | `no_wasted` | Main switch for this section. The others do nothing without it. Off keeps the game's normal death. |
+| When you die: switch to partner | Off | `death_switch` | Makes you your partner when you are killed and they are alive. |
+| Slow-motion death camera | Off | `death_slowmo` | Shows the lead who was killed, then returns to you. |
+| Both down: free camera, A / X for Wasted | Off | `death_freecam` | Free camera when there is nobody to switch to. Sprint flies faster. |
+| Record a death trace (for fixing) | Off | `death_trace` | Logs 12 seconds of game-script calls when a lead dies, for bug reports. |
 
 ## Troubleshooting
 
@@ -116,7 +119,7 @@ no-wasted script hooks placed: 12/12
 hooks placed: 52/52, call sites redirected: 11/11
 ```
 
-When you [report a problem](../../issues), include your game build, VISE version and `vise.log`. If it involves dying or the Wasted screen, add `plugins\ouroboros-death-trace.log` as well.
+When you [report a problem](../../issues), include your game build, VISE version and `vise.log`. If it involves dying or the Wasted screen, turn on **Record a death trace**, make it happen again, and add `plugins\ouroboros-death-trace.log` as well.
 
 ## Help improve it
 
@@ -153,7 +156,7 @@ x86_64-w64-mingw32-g++ -std=c++20 -Isource/vise-sdk tests/test_death.cpp source/
 
 | Path | Contents |
 | --- | --- |
-| `download/` | The ready-to-install plugin |
+| `download/` | The ready-to-install plugin and its settings file |
 | `source/vise-ouroboros.c` | Combat hooks, settings, menu and the script answers that hold off Wasted |
 | `source/death.cpp` | Partner switch, death camera and free camera |
 | `source/gen_tables.py` | Generates the hook tables from the Classic Mode source |

@@ -1,9 +1,9 @@
 vise-ouroboros.asi Alpha build 1 (was vise-classic-combat)  -  weapons & combat everywhere, with switches in the VISE menu
 ==========================================================================================
-KILL ANYONE. EVERYONE DIES AT THE END.
+KILL ANYONE. DON'T GO DOWN WITHOUT A FIGHT.
 Removes the gun restrictions from story mode. Alpha: not complete yet.
 The death / partner switching part is optional, a work-in-progress proof of concept, and open to improvements.
-It is on by default; turn off "Disable Wasted screen / respawn" to play without it.
+It is off by default; turn on "Disable Wasted screen / respawn", then the switches under it, to try it.
 No moral / karma system (that stays in vise-classic-mode).
 
 INSTALL  delete vise-classic-combat.asi from VISE's plugins folder and put vise-ouroboros.asi there.
@@ -14,17 +14,17 @@ VISE menu > Extensions & Custom Menus > Ouroboros   (saved in plugins\vise-ourob
   The "Status" line at the top must say "running". If it says "off: delete the old vise-classic-combat.asi",
   the old mod is the one running (it has no death options): delete it.
   -- Death / Wasted screen --   (first section on the page)
-  Disable Wasted screen / respawn    ON   No red screen, no Wasted, no respawn when one lead dies. The one who
+  Disable Wasted screen / respawn    off  No red screen, no Wasted, no respawn when one lead dies. The one who
                                           dies really dies: down, bleed-out, a body you can pick up. You carry on
                                           as the other one and can't switch to the body.
                                           Off = the game's normal death and Wasted.
-  When you die: switch to partner    ON   you are killed while the other lead is alive: you become them at once,
+  When you die: switch to partner    off  you are killed while the other lead is alive: you become them at once,
                                           and the one you were playing dies where they fell
-  Slow-motion death camera           ON   a short slow-motion camera on the one who died, then back to you
-  Both down: free camera, A / X      ON   nobody left: free camera (move / look sticks, sprint = faster) with a
+  Slow-motion death camera           off  a short slow-motion camera on the one who died, then back to you
+  Both down: free camera, A / X      off  nobody left: free camera (move / look sticks, sprint = faster) with a
                                           "Press A / X (Jump)" hint; on the press the game's own Wasted screen,
                                           fade and respawn play as normal
-  Record a death trace (for fixing)  ON   when a lead dies, the game-script calls of the next 12 s are written to
+  Record a death trace (for fixing)  off  when a lead dies, the game-script calls of the next 12 s are written to
                                           plugins\ouroboros-death-trace.log
   How it works: the character you play keeps the game's companion "can't die" state, so a lethal hit leaves them
   at the bottom of the health bar - that's when Ouroboros switches you. The Wasted / fail flow is run by the

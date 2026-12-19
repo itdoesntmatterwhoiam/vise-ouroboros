@@ -27,7 +27,7 @@ static uintptr_t g_base;
 static volatile LONG g_free_combat = 1;
 static volatile LONG g_lift_calm_zones = 1;
 static volatile LONG g_weapons_always = 1;
-static volatile LONG g_death_trace = 1, g_no_wasted = 1, g_death_switch = 1, g_death_slowmo = 1, g_death_freecam = 1;   /* "when you die" */
+static volatile LONG g_death_trace = 0, g_no_wasted = 0, g_death_switch = 0, g_death_slowmo = 0, g_death_freecam = 0;   /* "when you die" */
 static volatile LONG g_kill_story_v = 1, g_kill_partner_v = 1, g_kill_allies_v = 1;
 
 static DWORD g_tls_grade = TLS_OUT_OF_INDEXES;
@@ -1470,17 +1470,17 @@ static const struct { const wchar_t *key; const char *label; const char *help; i
       "With free combat on: allies fighting on your side in a mission can be targeted and hurt.", 1, &g_kill_allies_v, 0 },
     { L"no_wasted",            "Disable Wasted screen / respawn",
       "No red screen, no Wasted, no respawn when one lead dies: the one who died goes down, bleeds out and stays a body "
-      "(you can pick it up); you carry on as the other. You can't switch to the dead one. Off = the game's normal Wasted.", 1, &g_no_wasted, 0 },
+      "(you can pick it up); you carry on as the other. You can't switch to the dead one. Off = the game's normal Wasted.", 0, &g_no_wasted, 0 },
     { L"death_switch",         "When you die: switch to partner",
-      "With Wasted disabled: when you are killed and the other lead is alive, you become them and the one you played dies.", 1, &g_death_switch, 0 },
+      "With Wasted disabled: when you are killed and the other lead is alive, you become them and the one you played dies.", 0, &g_death_switch, 0 },
     { L"death_slowmo",         "Slow-motion death camera",
-      "A short slow-motion camera on the lead who was killed as they go down, then back to the one you now play.", 1, &g_death_slowmo, 0 },
+      "A short slow-motion camera on the lead who was killed as they go down, then back to the one you now play.", 0, &g_death_slowmo, 0 },
     { L"death_freecam",        "Both down: free camera, A / X for Wasted",
       "When nobody is left to switch to: a free camera (move / look sticks, sprint to fly faster) until you press A / X "
-      "(Jump, or Space); then the game's own Wasted screen, fade and respawn play as normal.", 1, &g_death_freecam, 0 },
+      "(Jump, or Space); then the game's own Wasted screen, fade and respawn play as normal.", 0, &g_death_freecam, 0 },
     { L"death_trace",          "Record a death trace (for fixing)",
       "When a lead dies, writes the game-script calls of the next seconds to plugins\\ouroboros-death-trace.log. "
-      "Send it if Wasted still shows up.", 1, &g_death_trace, 0 },
+      "Send it if Wasted still shows up.", 0, &g_death_trace, 0 },
 };
 static wchar_t g_ini_sec[] = L"ClassicCombat";
 
