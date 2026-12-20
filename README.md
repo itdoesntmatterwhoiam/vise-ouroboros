@@ -4,7 +4,7 @@
 
 # Ouroboros
 
-**Kill anyone. Don't go down without a fight.**
+**Kill anyone. Life goes on.**
 
 Ouroboros removes the gun restrictions from GTA VI story mode. Draw, aim and fire anywhere, at anyone, missions included. It is a plugin for [VISE](https://github.com/letilav0/VISE).
 

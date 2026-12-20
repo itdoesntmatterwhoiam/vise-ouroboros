@@ -1,6 +1,6 @@
 vise-ouroboros.asi Alpha build 1 (was vise-classic-combat)  -  weapons & combat everywhere, with switches in the VISE menu
 ==========================================================================================
-KILL ANYONE. DON'T GO DOWN WITHOUT A FIGHT.
+KILL ANYONE. LIFE GOES ON.
 Removes the gun restrictions from story mode. Alpha: not complete yet.
 The death / partner switching part is optional, a work-in-progress proof of concept, and open to improvements.
 It is off by default; turn on "Disable Wasted screen / respawn", then the switches under it, to try it.
