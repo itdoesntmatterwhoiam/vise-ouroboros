@@ -8,7 +8,7 @@
 
 Ouroboros removes the gun restrictions from GTA VI story mode. Draw, aim and fire anywhere, at anyone, missions included. It is a plugin for [VISE](https://github.com/letilav0/VISE).
 
-**[Download Alpha build 1](../../raw/main/download/vise-ouroboros.asi)** · [Report a problem](../../issues)
+**[Download the latest version](../../releases/latest/download/vise-ouroboros.asi)** · [All releases](../../releases) · [Report a problem](../../issues)
 
 > [!WARNING]
 > This is **Alpha build 1**, and it is not complete. Some restrictions may still get in your way. It has been tested in the real game with the latest version of VISE (as of 18 December 2026). Back up your saves first, and expect some missions to fail or break if you kill characters they depend on.
@@ -40,8 +40,8 @@ VISE is for offline single-player only, and so is this mod.
 
 ## Install
 
-1. Download [`vise-ouroboros.asi`](../../raw/main/download/vise-ouroboros.asi).
-2. Put it in VISE's `plugins` folder. You can add [`vise-ouroboros.ini`](../../raw/main/download/vise-ouroboros.ini) next to it (right-click the link and save it), or let the mod create its own with the same settings.
+1. Download [`vise-ouroboros.asi`](../../releases/latest/download/vise-ouroboros.asi).
+2. Put it in VISE's `plugins` folder. You can add [`vise-ouroboros.ini`](../../releases/latest/download/vise-ouroboros.ini) next to it, or let the mod create its own with the same settings.
 3. If you used `vise-classic-combat.asi`, delete it. Ouroboros is the same mod renamed, and stays off while the old file is there. Your old settings are copied over, unless you add the new ini file.
    If you already have a `vise-ouroboros.ini`, replace it to get the new defaults.
 4. Start the game.
